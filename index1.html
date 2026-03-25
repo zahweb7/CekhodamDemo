@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cek Khodam  - Demo</title>
+
+<style>
+:root{
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --primary:#3b82f6;
+  --primary-dark:#2563eb;
+  --border:#e2e8f0;
+  --text:#0f172a;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--text);padding:20px}
+.container{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1.5fr;gap:20px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,0.05)}
+h1{font-size:20px;margin-bottom:15px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:12px}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:var(--primary);color:white;font-weight:600;cursor:pointer}
+button:hover{background:var(--primary-dark)}
+.result{margin-top:15px;padding:14px;border-radius:10px;border:1px solid var(--border);background:#f1f5f9}
+table{width:100%;border-collapse:collapse}
+th{background:var(--primary);color:white;padding:12px;text-align:left}
+td{padding:12px;border-bottom:1px solid var(--border)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:.3s}
+.modal.active{opacity:1;visibility:visible}
+.modal-box{background:white;padding:25px;border-radius:16px;width:280px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.spinner{width:40px;height:40px;border:4px solid var(--border);border-top:4px solid var(--primary);border-radius:50%;margin:0 auto 15px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:768px){.container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+<h1>Cek Khodam Canggih</h1>
+<input type="text" id="nama" placeholder="Masukkan nama...">
+<button onclick="cekKhodam()">Cek Sekarang</button>
+<div class="result" id="hasil">Hasil akan muncul di sini...</div>
+</div>
+
+<div class="card">
+<h1>Riwayat</h1>
+<table>
+<thead>
+<tr><th>Nama</th><th>Khodam</th></tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+
+</div>
+
+<div class="modal" id="loadingModal">
+<div class="modal-box">
+<div class="spinner"></div>
+<p>Sedang menerawang...</p>
+</div>
+</div>
+
+<div class="modal" id="resultModal">
+<div class="modal-box">
+<p id="resultText"></p>
+<button onclick="tutupHasil()">OK</button>
+</div>
+</div>
+
+<div class="modal" id="limitModal">
+<div class="modal-box">
+<p>Limit demo sudah habis<br>Upgrade untuk akses tanpa batas</p>
+<button onclick="beli()">Beli Sekarang</button>
+</div>
+</div>
+
+<script>
+const khodamList=[
+"Macan Putih Penjaga Malam","Harimau Hitam Bayangan","Serigala Hutan Sunyi",
+"Ular Emas Penunggu Tanah","Burung Gagak Pembawa Pesan","Kuda Gaib Penjelajah Dimensi",
+"Kucing Hitam Penjaga Aura","Elang Penembus Langit","Anjing Gaib Penjaga Gerbang"
+];
+
+let limit=3;
+let lastNama="";
+let lastKhodam="";
+
+function cekKhodam(){
+  if(limit<=0){
+    document.getElementById("limitModal").classList.add("active");
+    return;
+  }
+
+  const input=document.getElementById("nama");
+  const nama=input.value.trim();
+  if(!nama)return;
+
+  lastNama=nama;
+
+  document.getElementById("loadingModal").classList.add("active");
+
+  setTimeout(()=>{
+    const random=khodamList[Math.floor(Math.random()*khodamList.length)];
+    lastKhodam=random;
+
+    document.getElementById("loadingModal").classList.remove("active");
+
+    document.getElementById("resultText").innerText=
+      `${nama} memiliki ${random}`;
+
+    document.getElementById("resultModal").classList.add("active");
+  },1500);
+}
+
+function tutupHasil(){
+  document.getElementById("resultModal").classList.remove("active");
+
+  const table=document.getElementById("tableBody");
+  table.insertAdjacentHTML("afterbegin",`
+  <tr><td>${lastNama}</td><td>${lastKhodam}</td></tr>
+  `);
+
+  limit--;
+  document.getElementById("hasil").innerText=
+    `${lastNama} memiliki ${lastKhodam}`;
+
+  document.getElementById("nama").value="";
+}
+
+function beli(){
+  window.location.href="https://lynk.id/zahweb";
+}
+</script>
+
+</body>
+</html>
